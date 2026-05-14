@@ -3,14 +3,32 @@
 // LVGL version: 8.3.11
 // Project name: lvgl
 
-#ifndef _UI_EVENTS_H
-#define _UI_EVENTS_H
+#ifndef UI_EVENTS_H
+#define UI_EVENTS_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void loginfun(lv_event_t * e);
+
+// Function Options 屏幕事件
+void ui_event_Button2(lv_event_t * e);  // Music Playing
+void ui_event_Button3(lv_event_t * e);  // AI usage
+void ui_event_Button4(lv_event_t * e);  // Online Weather
+void ui_event_Button5(lv_event_t * e);  // back
+
+// AIusage 屏幕事件
+void ui_event_AI_textarea(lv_event_t * e);
+void ui_event_AI_enter(lv_event_t * e);
+void ui_event_AI_back(lv_event_t * e);
+void ui_event_AI_clear(lv_event_t * e);
+
+// Music Playing 屏幕事件
+void ui_event_Music_back(lv_event_t * e);
+
+// Online Weather 屏幕事件
+void ui_event_Weather_back(lv_event_t * e);
 
 #ifdef __cplusplus
 } /*extern "C"*/

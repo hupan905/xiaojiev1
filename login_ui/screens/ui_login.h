@@ -3,17 +3,17 @@
 // LVGL version: 8.3.11
 // Project name: lvgl
 
-#ifndef UI_SCREEN1_H
-#define UI_SCREEN1_H
+#ifndef UI_LOGIN_H
+#define UI_LOGIN_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// SCREEN: ui_Screen1
-extern void ui_Screen1_screen_init(void);
-extern void ui_Screen1_screen_destroy(void);
-extern lv_obj_t * ui_Screen1;
+// SCREEN: ui_login
+extern void ui_login_screen_init(void);
+extern void ui_login_screen_destroy(void);
+extern lv_obj_t * ui_login;
 extern lv_obj_t * ui_logWin;
 extern void ui_event_TextArea1(lv_event_t * e);
 extern lv_obj_t * ui_TextArea1;

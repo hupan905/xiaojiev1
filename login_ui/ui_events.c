@@ -3,9 +3,142 @@
 // LVGL version: 8.3.11
 // Project name: lvgl
 
+#include <stdlib.h>
 #include "ui.h"
+#include "deepseek_api.h"
 
 void loginfun(lv_event_t * e)
 {
-	// Your code here
+    const char* username = lv_textarea_get_text(ui_TextArea1);
+    const char* password = lv_textarea_get_text(ui_TextArea2);
+    
+    if(username == NULL || password == NULL || strlen(username) == 0 || strlen(password) == 0) {
+        static const char* btns[] = {"OK", ""};
+        lv_obj_t* msgbox = lv_msgbox_create(NULL, "Error", "Please enter username and password!", btns, true);
+        lv_obj_center(msgbox);
+        return;
+    }
+    
+    if(strcmp(username, "admin") == 0 && strcmp(password, "123456") == 0) {
+        _ui_screen_change(&ui_Function_Options, LV_SCR_LOAD_ANIM_MOVE_LEFT, 200, 0, &ui_Function_Options_screen_init);
+    } else {
+        static const char* btns[] = {"OK", ""};
+        lv_obj_t* msgbox = lv_msgbox_create(NULL, "Error", "Invalid username or password!\n(admin/123456)", btns, true);
+        lv_obj_center(msgbox);
+        lv_textarea_set_text(ui_TextArea1, "");
+        lv_textarea_set_text(ui_TextArea2, "");
+    }
+}
+
+void ui_event_Button2(lv_event_t * e)  // Music Playing
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_Music_Playing, LV_SCR_LOAD_ANIM_MOVE_LEFT, 200, 0, &ui_Music_Playing_screen_init);
+    }
+}
+
+void ui_event_Button3(lv_event_t * e)  // AI usage
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_AIusage, LV_SCR_LOAD_ANIM_MOVE_LEFT, 200, 0, &ui_AIusage_screen_init);
+    }
+}
+
+void ui_event_Button4(lv_event_t * e)  // Online Weather
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_onlineweather, LV_SCR_LOAD_ANIM_MOVE_LEFT, 200, 0, &ui_onlineweather_screen_init);
+    }
+}
+
+void ui_event_Button5(lv_event_t * e)  // back to login
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_login, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 0, &ui_login_screen_init);
+    }
+}
+
+void ui_event_AI_textarea(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    lv_obj_t* target = lv_event_get_target(e);
+    
+    if(event_code == LV_EVENT_FOCUSED) {
+        if(ui_Keyboard_ai) {
+            _ui_keyboard_set_target(ui_Keyboard_ai, target);
+            _ui_flag_modify(ui_Keyboard_ai, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_REMOVE);
+        }
+    }
+    if(event_code == LV_EVENT_DEFOCUSED) {
+        if(ui_Keyboard_ai) {
+            _ui_flag_modify(ui_Keyboard_ai, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_ADD);
+        }
+    }
+}
+
+void ui_event_AI_enter(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        const char* question = lv_textarea_get_text(ui_Textarea_question);
+        if(question && strlen(question) > 0) {
+            if(ui_Label_status)lv_label_set_text(ui_Label_status,"Thinking...");
+            if(ui_Textarea_answer)lv_textarea_set_text(ui_Textarea_answer,"");
+            // Sync call - safe because demo fallback returns instantly,
+            // real API has 5s timeout then falls back to demo
+            char* response = deepseek_send_message(question);
+            if(response) {
+                if(ui_Textarea_answer)lv_textarea_set_text(ui_Textarea_answer,response);
+                if(ui_Label_status){
+                    if(strncmp(response,"[API Error]",10)==0)
+                        lv_label_set_text(ui_Label_status,"API Error - using demo");
+                    else
+                        lv_label_set_text(ui_Label_status,"Done!");
+                }
+                free(response);
+            } else {
+                if(ui_Textarea_answer)lv_textarea_set_text(ui_Textarea_answer,"No response.");
+                if(ui_Label_status)lv_label_set_text(ui_Label_status,"Error");
+            }
+            if(ui_Textarea_question)lv_textarea_set_text(ui_Textarea_question,"");
+        }
+    }
+}
+
+void ui_event_AI_clear(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        lv_textarea_set_text(ui_Textarea_question, "");
+        lv_textarea_set_text(ui_Textarea_answer, "");
+        if(ui_Label_status)lv_label_set_text(ui_Label_status, "");
+    }
+}
+
+void ui_event_AI_back(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_Function_Options, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 0, &ui_Function_Options_screen_init);
+    }
+}
+
+void ui_event_Music_back(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_Function_Options, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 0, &ui_Function_Options_screen_init);
+    }
+}
+
+void ui_event_Weather_back(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);
+    if(event_code == LV_EVENT_CLICKED) {
+        _ui_screen_change(&ui_Function_Options, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 0, &ui_Function_Options_screen_init);
+    }
 }

@@ -5,7 +5,7 @@
 
 #include "../ui.h"
 
-lv_obj_t * ui_Screen1 = NULL;
+lv_obj_t * ui_login = NULL;
 lv_obj_t * ui_logWin = NULL;
 lv_obj_t * ui_TextArea1 = NULL;
 lv_obj_t * ui_TextArea2 = NULL;
@@ -35,18 +35,17 @@ void ui_event_TextArea2(lv_event_t * e)
     if(event_code == LV_EVENT_FOCUSED) {
         _ui_keyboard_set_target(ui_Keyboard1,  ui_TextArea2);
     }
-    if(event_code == LV_EVENT_FOCUSED) {
-        _ui_flag_modify(ui_Keyboard1, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_REMOVE);
-    }
     if(event_code == LV_EVENT_DEFOCUSED) {
         _ui_flag_modify(ui_Keyboard1, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_ADD);
+    }
+    if(event_code == LV_EVENT_FOCUSED) {
+        _ui_flag_modify(ui_Keyboard1, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_REMOVE);
     }
 }
 
 void ui_event_Button1(lv_event_t * e)
 {
     lv_event_code_t event_code = lv_event_get_code(e);
-
     if(event_code == LV_EVENT_CLICKED) {
         loginfun(e);
     }
@@ -54,52 +53,55 @@ void ui_event_Button1(lv_event_t * e)
 
 // build funtions
 
-void ui_Screen1_screen_init(void)
+void ui_login_screen_init(void)
 {
-    ui_Screen1 = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Screen1, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_bg_color(ui_Screen1, lv_color_hex(0x4A6582), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_Screen1, 155, LV_PART_MAIN | LV_STATE_DEFAULT);
+    ui_login = lv_obj_create(NULL);
+    lv_obj_clear_flag(ui_login, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_set_style_bg_color(ui_login, lv_color_hex(0x2F8F8F), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_login, 140, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_logWin = lv_obj_create(ui_Screen1);
+    ui_logWin = lv_obj_create(ui_login);
     lv_obj_remove_style_all(ui_logWin);
-    lv_obj_set_width(ui_logWin, 412);
-    lv_obj_set_height(ui_logWin, 229);
-    lv_obj_set_x(ui_logWin, 2);
-    lv_obj_set_y(ui_logWin, -90);
+    lv_obj_set_width(ui_logWin, 476);
+    lv_obj_set_height(ui_logWin, 239);
+    lv_obj_set_x(ui_logWin, 8);
+    lv_obj_set_y(ui_logWin, -115);
     lv_obj_set_align(ui_logWin, LV_ALIGN_CENTER);
     lv_obj_clear_flag(ui_logWin, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_radius(ui_logWin, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_logWin, lv_color_hex(0xABD6D9), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_logWin, 100, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(ui_logWin, 20, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_logWin, lv_color_hex(0x77AEB9), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_logWin, 150, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_TextArea1 = lv_textarea_create(ui_logWin);
-    lv_obj_set_width(ui_TextArea1, 300);
-    lv_obj_set_height(ui_TextArea1, LV_SIZE_CONTENT);    /// 48
-    lv_obj_set_x(ui_TextArea1, 9);
-    lv_obj_set_y(ui_TextArea1, -56);
+    lv_obj_set_width(ui_TextArea1, 320);
+    lv_obj_set_height(ui_TextArea1, LV_SIZE_CONTENT);    /// 70
+    lv_obj_set_x(ui_TextArea1, -9);
+    lv_obj_set_y(ui_TextArea1, -69);
     lv_obj_set_align(ui_TextArea1, LV_ALIGN_CENTER);
     lv_textarea_set_placeholder_text(ui_TextArea1, "Placeholder...");
     lv_textarea_set_one_line(ui_TextArea1, true);
 
     ui_TextArea2 = lv_textarea_create(ui_logWin);
-    lv_obj_set_width(ui_TextArea2, 300);
-    lv_obj_set_height(ui_TextArea2, LV_SIZE_CONTENT);    /// 48
-    lv_obj_set_x(ui_TextArea2, 9);
-    lv_obj_set_y(ui_TextArea2, 8);
+    lv_obj_set_width(ui_TextArea2, 320);
+    lv_obj_set_height(ui_TextArea2, LV_SIZE_CONTENT);    /// 70
+    lv_obj_set_x(ui_TextArea2, -9);
+    lv_obj_set_y(ui_TextArea2, -5);
     lv_obj_set_align(ui_TextArea2, LV_ALIGN_CENTER);
     lv_textarea_set_placeholder_text(ui_TextArea2, "Placeholder...");
     lv_textarea_set_one_line(ui_TextArea2, true);
     lv_textarea_set_password_mode(ui_TextArea2, true);
 
     ui_Button1 = lv_btn_create(ui_logWin);
-    lv_obj_set_width(ui_Button1, 126);
+    lv_obj_set_width(ui_Button1, 100);
     lv_obj_set_height(ui_Button1, 50);
-    lv_obj_set_x(ui_Button1, -4);
-    lv_obj_set_y(ui_Button1, 71);
+    lv_obj_set_x(ui_Button1, -6);
+    lv_obj_set_y(ui_Button1, 66);
     lv_obj_set_align(ui_Button1, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_Button1, LV_OBJ_FLAG_SCROLL_ON_FOCUS);     /// Flags
     lv_obj_clear_flag(ui_Button1, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_set_style_radius(ui_Button1, 20, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Button1, lv_color_hex(0xD92929), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Button1, 120, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Label1 = lv_label_create(ui_Button1);
     lv_obj_set_width(ui_Label1, LV_SIZE_CONTENT);   /// 1
@@ -107,11 +109,11 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_align(ui_Label1, LV_ALIGN_CENTER);
     lv_label_set_text(ui_Label1, "login");
 
-    ui_Keyboard1 = lv_keyboard_create(ui_Screen1);
+    ui_Keyboard1 = lv_keyboard_create(ui_login);
     lv_obj_set_width(ui_Keyboard1, 800);
-    lv_obj_set_height(ui_Keyboard1, 179);
+    lv_obj_set_height(ui_Keyboard1, 199);
     lv_obj_set_x(ui_Keyboard1, 0);
-    lv_obj_set_y(ui_Keyboard1, 146);
+    lv_obj_set_y(ui_Keyboard1, 134);
     lv_obj_set_align(ui_Keyboard1, LV_ALIGN_CENTER);
 
     lv_obj_add_event_cb(ui_TextArea1, ui_event_TextArea1, LV_EVENT_ALL, NULL);
@@ -121,12 +123,12 @@ void ui_Screen1_screen_init(void)
 
 }
 
-void ui_Screen1_screen_destroy(void)
+void ui_login_screen_destroy(void)
 {
-    if(ui_Screen1) lv_obj_del(ui_Screen1);
+    if(ui_login) lv_obj_del(ui_login);
 
     // NULL screen variables
-    ui_Screen1 = NULL;
+    ui_login = NULL;
     ui_logWin = NULL;
     ui_TextArea1 = NULL;
     ui_TextArea2 = NULL;

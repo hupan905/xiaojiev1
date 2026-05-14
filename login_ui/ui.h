@@ -14,11 +14,18 @@ extern "C" {
 
 #include "ui_helpers.h"
 #include "ui_events.h"
+#include "deepseek_api.h"
+#include "music_player.h"
+#include "weather_api.h"
 
 
 ///////////////////// SCREENS ////////////////////
 
-#include "screens/ui_Screen1.h"
+#include "screens/ui_login.h"
+#include "screens/ui_Function_Options.h"
+#include "screens/ui_Music_Playing.h"
+#include "screens/ui_AIusage.h"
+#include "screens/ui_onlineweather.h"
 
 ///////////////////// VARIABLES ////////////////////
 
@@ -26,6 +33,9 @@ extern "C" {
 // EVENTS
 
 extern lv_obj_t * ui____initial_actions0;
+
+// FONTS
+LV_FONT_DECLARE(ui_font_simfang);
 
 // UI INIT
 void ui_init(void);
