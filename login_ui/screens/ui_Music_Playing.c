@@ -69,11 +69,11 @@ static void update_music_ui(void) {
     bool is_paused = music_player_is_paused();
     if(ui_Label_play) {
         if(!is_playing) {
-            lv_label_set_text(ui_Label_play, "Play");
+            lv_label_set_text(ui_Label_play, "播放");
         } else if(is_paused) {
-            lv_label_set_text(ui_Label_play, "Resume");
+            lv_label_set_text(ui_Label_play, "播放");
         } else {
-            lv_label_set_text(ui_Label_play, "Pause");
+            lv_label_set_text(ui_Label_play, "暂停");
         }
     }
 }
@@ -162,7 +162,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_x(ui_Label_music_title, 0);
     lv_obj_set_y(ui_Label_music_title, -175);
     lv_obj_set_align(ui_Label_music_title, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_music_title, "Music Player");
+    lv_label_set_text(ui_Label_music_title, "音乐播放");
+    lv_obj_set_style_text_font(ui_Label_music_title, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(ui_Label_music_title, lv_color_hex(0xFFFFFF), 0);
 
     // 返回按钮
@@ -179,7 +180,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_width(ui_Label_music_back, LV_SIZE_CONTENT);
     lv_obj_set_height(ui_Label_music_back, LV_SIZE_CONTENT);
     lv_obj_set_align(ui_Label_music_back, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_music_back, "Back");
+    lv_label_set_text(ui_Label_music_back, "返回");
+    lv_obj_set_style_text_font(ui_Label_music_back, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_music_back, ui_event_Music_back, LV_EVENT_CLICKED, NULL);
 
     // 歌曲名称
@@ -190,6 +192,7 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Label_song_name, -120);
     lv_obj_set_align(ui_Label_song_name, LV_ALIGN_CENTER);
     lv_obj_set_style_text_color(ui_Label_song_name, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_font(ui_Label_song_name, &ui_font_simfang, 0);
     
     // 艺术家
     ui_Label_artist = lv_label_create(ui_Panel);
@@ -198,7 +201,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_x(ui_Label_artist, 0);
     lv_obj_set_y(ui_Label_artist, -90);
     lv_obj_set_align(ui_Label_artist, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_artist, "Artist Unknown");
+    lv_label_set_text(ui_Label_artist, "--");
+    lv_obj_set_style_text_font(ui_Label_artist, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(ui_Label_artist, lv_color_hex(0xDDDDDD), 0);
 
     // 进度条
@@ -222,6 +226,7 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Label_time_current, -10);
     lv_obj_set_align(ui_Label_time_current, LV_ALIGN_CENTER);
     lv_obj_set_style_text_color(ui_Label_time_current, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_font(ui_Label_time_current, &ui_font_simfang, 0);
 
     ui_Label_time_total = lv_label_create(ui_Panel);
     lv_obj_set_width(ui_Label_time_total, LV_SIZE_CONTENT);
@@ -230,6 +235,7 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Label_time_total, -10);
     lv_obj_set_align(ui_Label_time_total, LV_ALIGN_CENTER);
     lv_obj_set_style_text_color(ui_Label_time_total, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_font(ui_Label_time_total, &ui_font_simfang, 0);
 
     // 控制按钮
     ui_Button_prev = lv_btn_create(ui_Panel);
@@ -239,7 +245,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Button_prev, 35);
     lv_obj_set_align(ui_Button_prev, LV_ALIGN_CENTER);
     ui_Label_prev = lv_label_create(ui_Button_prev);
-    lv_label_set_text(ui_Label_prev, "Prev");
+    lv_label_set_text(ui_Label_prev, "上一首");
+    lv_obj_set_style_text_font(ui_Label_prev, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_prev, ui_event_prev, LV_EVENT_CLICKED, NULL);
 
     ui_Button_play = lv_btn_create(ui_Panel);
@@ -249,7 +256,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Button_play, 35);
     lv_obj_set_align(ui_Button_play, LV_ALIGN_CENTER);
     ui_Label_play = lv_label_create(ui_Button_play);
-    lv_label_set_text(ui_Label_play, "Play");
+    lv_label_set_text(ui_Label_play, "播放");
+    lv_obj_set_style_text_font(ui_Label_play, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_play, ui_event_play, LV_EVENT_CLICKED, NULL);
 
     ui_Button_next = lv_btn_create(ui_Panel);
@@ -259,7 +267,8 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Button_next, 35);
     lv_obj_set_align(ui_Button_next, LV_ALIGN_CENTER);
     ui_Label_next = lv_label_create(ui_Button_next);
-    lv_label_set_text(ui_Label_next, "Next");
+    lv_label_set_text(ui_Label_next, "下一首");
+    lv_obj_set_style_text_font(ui_Label_next, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_next, ui_event_next, LV_EVENT_CLICKED, NULL);
 
     // 音量控制
@@ -270,6 +279,7 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_y(ui_Label_volume, 110);
     lv_obj_set_align(ui_Label_volume, LV_ALIGN_CENTER);
     lv_obj_set_style_text_color(ui_Label_volume, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_set_style_text_font(ui_Label_volume, &ui_font_simfang, 0);
 
     ui_Slider_volume = lv_slider_create(ui_Panel);
     lv_obj_set_width(ui_Slider_volume, 350);

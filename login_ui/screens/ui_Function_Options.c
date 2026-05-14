@@ -51,7 +51,8 @@ void ui_Function_Options_screen_init(void)
     lv_obj_set_x(ui_Label2, -2);
     lv_obj_set_y(ui_Label2, 1);
     lv_obj_set_align(ui_Label2, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label2, "Music \nPlaying");
+    lv_label_set_text(ui_Label2, "音乐\n播放");
+    lv_obj_set_style_text_font(ui_Label2, &ui_font_simfang, 0);
 
     ui_Button3 = lv_btn_create(ui_Function_Options);
     lv_obj_set_width(ui_Button3, 100);
@@ -68,7 +69,8 @@ void ui_Function_Options_screen_init(void)
     lv_obj_set_x(ui_Label3, 4);
     lv_obj_set_y(ui_Label3, -4);
     lv_obj_set_align(ui_Label3, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label3, "AI usage");
+    lv_label_set_text(ui_Label3, "人工智能");
+    lv_obj_set_style_text_font(ui_Label3, &ui_font_simfang, 0);
 
     ui_Button4 = lv_btn_create(ui_Function_Options);
     lv_obj_set_width(ui_Button4, 100);
@@ -85,7 +87,8 @@ void ui_Function_Options_screen_init(void)
     lv_obj_set_x(ui_Label4, 0);
     lv_obj_set_y(ui_Label4, 2);
     lv_obj_set_align(ui_Label4, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label4, "Online \nWeather");
+    lv_label_set_text(ui_Label4, "天气\n状况");
+    lv_obj_set_style_text_font(ui_Label4, &ui_font_simfang, 0);
 
     ui_Button5 = lv_btn_create(ui_Function_Options);
     lv_obj_set_width(ui_Button5, 100);
@@ -102,7 +105,8 @@ void ui_Function_Options_screen_init(void)
     lv_obj_set_x(ui_Label5, 1);
     lv_obj_set_y(ui_Label5, 0);
     lv_obj_set_align(ui_Label5, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label5, "back");
+    lv_label_set_text(ui_Label5, "返回");
+    lv_obj_set_style_text_font(ui_Label5, &ui_font_simfang, 0);
 
     // 绑定事件
     lv_obj_add_event_cb(ui_Button2, ui_event_Button2, LV_EVENT_ALL, NULL);

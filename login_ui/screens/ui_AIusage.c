@@ -39,7 +39,8 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_x(ui_Label_title, 0);
     lv_obj_set_y(ui_Label_title, -170);
     lv_obj_set_align(ui_Label_title, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_title, "AI Chat");
+    lv_label_set_text(ui_Label_title, "人工智能");
+    lv_obj_set_style_text_font(ui_Label_title, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(ui_Label_title, lv_color_hex(0xFFFFFF), 0);
 
     // Status label
@@ -51,6 +52,7 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_align(ui_Label_status, LV_ALIGN_CENTER);
     lv_label_set_text(ui_Label_status, "");
     lv_obj_set_style_text_color(ui_Label_status, lv_color_hex(0xFFD700), 0);
+    lv_obj_set_style_text_font(ui_Label_status, &ui_font_simfang, 0);
 
     // Back button
     ui_Button_back = lv_btn_create(ui_Panel1);
@@ -66,7 +68,8 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_width(ui_Label_back, LV_SIZE_CONTENT);
     lv_obj_set_height(ui_Label_back, LV_SIZE_CONTENT);
     lv_obj_set_align(ui_Label_back, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_back, "Back");
+    lv_label_set_text(ui_Label_back, "返回");
+    lv_obj_set_style_text_font(ui_Label_back, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_back, ui_event_AI_back, LV_EVENT_CLICKED, NULL);
 
     // Question label
@@ -75,7 +78,8 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_height(label_q, LV_SIZE_CONTENT);
     lv_obj_set_x(label_q, -250);
     lv_obj_set_y(label_q, -115);
-    lv_label_set_text(label_q, "Question:");
+    lv_label_set_text(label_q, "问题:");
+    lv_obj_set_style_text_font(label_q, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(label_q, lv_color_hex(0xFFFFFF), 0);
 
     // Question textarea
@@ -85,7 +89,7 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_x(ui_Textarea_question, -50);
     lv_obj_set_y(ui_Textarea_question, -95);
     lv_obj_set_align(ui_Textarea_question, LV_ALIGN_CENTER);
-    lv_textarea_set_placeholder_text(ui_Textarea_question, "Type your question here...");
+    lv_textarea_set_placeholder_text(ui_Textarea_question, "Type your question...");
     lv_textarea_set_one_line(ui_Textarea_question, 0);
     lv_textarea_set_max_length(ui_Textarea_question, 500);
     lv_obj_add_event_cb(ui_Textarea_question, ui_event_AI_textarea, LV_EVENT_ALL, NULL);
@@ -103,7 +107,8 @@ void ui_AIusage_screen_init(void)
 
     ui_Label_send = lv_label_create(ui_Button_send);
     lv_obj_set_align(ui_Label_send, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_send, "Send");
+    lv_label_set_text(ui_Label_send, "发送");
+    lv_obj_set_style_text_font(ui_Label_send, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_send, ui_event_AI_enter, LV_EVENT_CLICKED, NULL);
 
     // Clear button
@@ -119,7 +124,8 @@ void ui_AIusage_screen_init(void)
 
     ui_Label_clear = lv_label_create(ui_Button_clear);
     lv_obj_set_align(ui_Label_clear, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label_clear, "Clear");
+    lv_label_set_text(ui_Label_clear, "清除");
+    lv_obj_set_style_text_font(ui_Label_clear, &ui_font_simfang, 0);
     lv_obj_add_event_cb(ui_Button_clear, ui_event_AI_clear, LV_EVENT_CLICKED, NULL);
 
     // Answer label
@@ -128,7 +134,8 @@ void ui_AIusage_screen_init(void)
     lv_obj_set_height(label_a, LV_SIZE_CONTENT);
     lv_obj_set_x(label_a, -250);
     lv_obj_set_y(label_a, 0);
-    lv_label_set_text(label_a, "Answer:");
+    lv_label_set_text(label_a, "回复:");
+    lv_obj_set_style_text_font(label_a, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(label_a, lv_color_hex(0xFFFFFF), 0);
 
     // Answer textarea (larger, read-only style)
