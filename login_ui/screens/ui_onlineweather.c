@@ -27,7 +27,7 @@ static lv_timer_t* weather_timer = NULL;
 static void update_weather_ui(void) {
     if (!current_weather.success) {
         if (ui_Label_loading) {
-            lv_label_set_text(ui_Label_loading, "加载...");
+            lv_label_set_text(ui_Label_loading, "加载中");
         }
         return;
     }
@@ -77,7 +77,7 @@ static void ui_event_city(lv_event_t * e) {
     if (!city) city = "Beijing";
 
     if (ui_Label_loading) {
-        lv_label_set_text(ui_Label_loading, "加载...");
+        lv_label_set_text(ui_Label_loading, "加载中");
     }
 
     current_weather = weather_api_get_weather(city);
@@ -88,7 +88,7 @@ static void ui_event_refresh(lv_event_t * e) {
     const char* city = (const char*)city_names[0];
 
     if (ui_Label_loading) {
-        lv_label_set_text(ui_Label_loading, "刷新...");
+        lv_label_set_text(ui_Label_loading, "刷新中");
     }
 
     current_weather = weather_api_get_weather(city);

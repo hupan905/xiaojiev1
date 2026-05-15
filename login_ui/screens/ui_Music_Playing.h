@@ -19,22 +19,40 @@ extern lv_obj_t * ui_Button_music_back;
 extern lv_obj_t * ui_Label_music_back;
 extern void ui_event_Music_back(lv_event_t * e);
 
-// Music player elements
-extern lv_obj_t * ui_Label_song_title;
+// Music player elements (original)
+extern lv_obj_t * ui_Label_song_name;
 extern lv_obj_t * ui_Label_artist;
 extern lv_obj_t * ui_Slider_progress;
-extern lv_obj_t * ui_Label_current_time;
-extern lv_obj_t * ui_Label_total_time;
+extern lv_obj_t * ui_Label_time_current;
+extern lv_obj_t * ui_Label_time_total;
 extern lv_obj_t * ui_Button_play;
 extern lv_obj_t * ui_Label_play;
-extern lv_obj_t * ui_Button_pause;
-extern lv_obj_t * ui_Label_pause;
 extern lv_obj_t * ui_Button_prev;
 extern lv_obj_t * ui_Label_prev;
 extern lv_obj_t * ui_Button_next;
 extern lv_obj_t * ui_Label_next;
 extern lv_obj_t * ui_Label_volume;
 extern lv_obj_t * ui_Slider_volume;
+
+// New UI elements for redesigned music player
+extern lv_obj_t * ui_MP_album_art;
+extern lv_obj_t * ui_MP_album_icon;
+extern lv_obj_t * ui_MP_song_title_big;
+extern lv_obj_t * ui_MP_artist_blue;
+extern lv_obj_t * ui_MP_album_name;
+extern lv_obj_t * ui_MP_btn_shuffle;
+extern lv_obj_t * ui_MP_btn_repeat;
+extern lv_obj_t * ui_MP_vol_icon;
+extern lv_obj_t * ui_MP_vol_pct;
+extern lv_obj_t * ui_MP_play_icon;
+extern lv_obj_t * ui_MP_panel_right;
+extern lv_obj_t * ui_MP_plist_title;
+extern lv_obj_t * ui_MP_plist_count;
+extern lv_obj_t * ui_MP_plist_items[5];
+extern lv_obj_t * ui_MP_plist_num[5];
+extern lv_obj_t * ui_MP_plist_song[5];
+extern lv_obj_t * ui_MP_plist_artist[5];
+extern lv_obj_t * ui_MP_plist_dur[5];
 
 #ifdef __cplusplus
 } /*extern "C"*/

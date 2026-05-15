@@ -21,6 +21,7 @@ extern "C" {
 
 ///////////////////// SCREENS ////////////////////
 
+#include "screens/ui_splash.h"
 #include "screens/ui_login.h"
 #include "screens/ui_Function_Options.h"
 #include "screens/ui_Music_Playing.h"
@@ -36,6 +37,21 @@ extern lv_obj_t * ui____initial_actions0;
 
 // FONTS
 LV_FONT_DECLARE(ui_font_simfang);
+
+// IMAGES
+LV_IMG_DECLARE(ui_img_robot_png);
+LV_IMG_DECLARE(ui_img_send_png);
+LV_IMG_DECLARE(ui_img_pause_png);
+LV_IMG_DECLARE(ui_img_next_png);
+LV_IMG_DECLARE(ui_img_prev_png);
+LV_IMG_DECLARE(ui_img_play_png);
+LV_IMG_DECLARE(ui_img_csgo_png);
+LV_IMG_DECLARE(qier);
+LV_IMG_DECLARE(internet);
+LV_IMG_DECLARE(ui_img_system);
+LV_IMG_DECLARE(music);
+LV_IMG_DECLARE(weather);
+LV_IMG_DECLARE(flower);
 
 // UI INIT
 void ui_init(void);

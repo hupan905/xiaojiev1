@@ -30,7 +30,15 @@ extern void ui_event_AI_textarea(lv_event_t * e);
 extern void ui_event_AI_enter(lv_event_t * e);
 extern void ui_event_AI_back(lv_event_t * e);
 extern void ui_event_AI_clear(lv_event_t * e);
-// CUSTOM VARIABLES
+
+// New UI elements for redesigned AI chat
+extern lv_obj_t * ui_AI_chat_area;
+extern lv_obj_t * ui_AI_msg_bubble;
+extern lv_obj_t * ui_AI_msg_text;
+extern lv_obj_t * ui_AI_avatar;
+extern lv_obj_t * ui_AI_timestamp;
+extern lv_obj_t * ui_AI_input_bar;
+extern lv_obj_t * ui_AI_quick_btns[4];
 
 #ifdef __cplusplus
 } /*extern "C"*/

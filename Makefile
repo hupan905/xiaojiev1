@@ -14,6 +14,7 @@ DRV_DIR    = ./lv_drivers
 UI_DIR     = ./login_ui
 
 CFLAGS  = -Wall -O2 -g \
+         -march=armv7-a -mfpu=neon-vfpv4 -mfloat-abi=softfp \
          -I$(LVGL_DIR) -I$(DRV_DIR) -I$(UI_DIR) -I.
 
 # 链接库：只需要 pthread + math（零外部依赖！）
@@ -80,7 +81,7 @@ UI_SRCS  = $(UI_DIR)/ui.c \
            $(UI_DIR)/weather_api.c \
            $(wildcard $(UI_DIR)/screens/ui_*.c) \
            $(wildcard $(UI_DIR)/fonts/ui_*.c) \
-           $(wildcard $(UI_DIR)/images/ui_*.c)
+           $(wildcard $(UI_DIR)/images/*.c)
 
 MAIN_SRCS = main.c
 ALL_SRCS  = $(MAIN_SRCS) $(LVGL_SRCS) $(DRV_SRCS) $(UI_SRCS)

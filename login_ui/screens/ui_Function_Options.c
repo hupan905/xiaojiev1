@@ -15,104 +15,401 @@ lv_obj_t * ui_Button4 = NULL;
 lv_obj_t * ui_Label4 = NULL;
 lv_obj_t * ui_Button5 = NULL;
 lv_obj_t * ui_Label5 = NULL;
-// event funtions
 
-// build funtions
+lv_obj_t * ui_FO_logo = NULL;
+lv_obj_t * ui_FO_brand = NULL;
+lv_obj_t * ui_FO_ver = NULL;
+lv_obj_t * ui_FO_title_center = NULL;
+lv_obj_t * ui_FO_user_name = NULL;
+lv_obj_t * ui_FO_user_status = NULL;
+lv_obj_t * ui_FO_avatar = NULL;
+lv_obj_t * ui_FO_welcome = NULL;
+lv_obj_t * ui_FO_welcome_sub = NULL;
+
+lv_obj_t * ui_FO_card_music = NULL;
+lv_obj_t * ui_FO_tag_music = NULL;
+lv_obj_t * ui_FO_icon_music = NULL;
+lv_obj_t * ui_FO_title_music = NULL;
+lv_obj_t * ui_FO_sub_music = NULL;
+lv_obj_t * ui_FO_arrow_music = NULL;
+
+lv_obj_t * ui_FO_card_weather = NULL;
+lv_obj_t * ui_FO_tag_weather = NULL;
+lv_obj_t * ui_FO_icon_weather = NULL;
+lv_obj_t * ui_FO_title_weather = NULL;
+lv_obj_t * ui_FO_sub_weather = NULL;
+lv_obj_t * ui_FO_arrow_weather = NULL;
+
+lv_obj_t * ui_FO_card_ai = NULL;
+lv_obj_t * ui_FO_tag_ai = NULL;
+lv_obj_t * ui_FO_icon_ai = NULL;
+lv_obj_t * ui_FO_title_ai = NULL;
+lv_obj_t * ui_FO_sub_ai = NULL;
+lv_obj_t * ui_FO_arrow_ai = NULL;
+
+lv_obj_t * ui_FO_status_sys = NULL;
+lv_obj_t * ui_FO_status_net = NULL;
+lv_obj_t * ui_FO_status_ver = NULL;
+lv_obj_t * ui_FO_btn_logout = NULL;
+lv_obj_t * ui_FO_lbl_logout = NULL;
+
+static void create_func_card(lv_obj_t* parent,
+    const char* tag_text, lv_color_t tag_color,
+    const char* icon_char, lv_color_t icon_bg,
+    const char* title, const char* subtitle,
+    int x_pos,
+    lv_obj_t** out_card, lv_obj_t** out_tag, lv_obj_t** out_icon,
+    lv_obj_t** out_title, lv_obj_t** out_sub, lv_obj_t** out_arrow)
+{
+    *out_card = lv_obj_create(parent);
+    lv_obj_remove_style_all(*out_card);
+    lv_obj_set_width(*out_card, 230);
+    lv_obj_set_height(*out_card, 250);
+    lv_obj_set_x(*out_card, x_pos);
+    lv_obj_set_y(*out_card, 20);
+    lv_obj_set_align(*out_card, LV_ALIGN_CENTER);
+    lv_obj_clear_flag(*out_card, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(*out_card, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(*out_card, lv_color_hex(0x14102E), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(*out_card, 180, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(*out_card, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(*out_card, tag_color, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(*out_card, 70, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(*out_card, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(*out_card, 25, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(*out_card, tag_color, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    *out_tag = lv_label_create(*out_card);
+    lv_label_set_text(*out_tag, tag_text);
+    lv_obj_set_style_text_font(*out_tag, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(*out_tag, tag_color, 0);
+    lv_obj_set_style_text_opa(*out_tag, 140, 0);
+    lv_obj_set_x(*out_tag, 85);
+    lv_obj_set_y(*out_tag, -110);
+    lv_obj_set_align(*out_tag, LV_ALIGN_CENTER);
+
+    *out_icon = lv_label_create(*out_card);
+    lv_obj_set_width(*out_icon, 56);
+    lv_obj_set_height(*out_icon, 56);
+    lv_obj_set_x(*out_icon, 0);
+    lv_obj_set_y(*out_icon, -65);
+    lv_obj_set_align(*out_icon, LV_ALIGN_CENTER);
+    lv_obj_set_style_radius(*out_icon, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(*out_icon, icon_bg, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(*out_icon, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(*out_icon, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(*out_icon, 40, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(*out_icon, tag_color, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text(*out_icon, icon_char);
+    lv_obj_set_style_text_font(*out_icon, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(*out_icon, lv_color_hex(0xFFFFFF), 0);
+
+    *out_title = lv_label_create(*out_card);
+    lv_label_set_text(*out_title, title);
+    lv_obj_set_style_text_font(*out_title, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(*out_title, lv_color_hex(0xE8ECFF), 0);
+    lv_obj_set_x(*out_title, 0);
+    lv_obj_set_y(*out_title, 10);
+    lv_obj_set_align(*out_title, LV_ALIGN_CENTER);
+
+    *out_sub = lv_label_create(*out_card);
+    lv_label_set_text(*out_sub, subtitle);
+    lv_obj_set_style_text_font(*out_sub, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(*out_sub, lv_color_hex(0x6677AA), 0);
+    lv_obj_set_x(*out_sub, 0);
+    lv_obj_set_y(*out_sub, 40);
+    lv_obj_set_align(*out_sub, LV_ALIGN_CENTER);
+
+    *out_arrow = lv_label_create(*out_card);
+    lv_label_set_text(*out_arrow, ">");
+    lv_obj_set_style_text_color(*out_arrow, lv_color_hex(0x445588), 0);
+    lv_obj_set_x(*out_arrow, 90);
+    lv_obj_set_y(*out_arrow, 95);
+    lv_obj_set_align(*out_arrow, LV_ALIGN_CENTER);
+}
 
 void ui_Function_Options_screen_init(void)
 {
     ui_Function_Options = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Function_Options, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_bg_color(ui_Function_Options, lv_color_hex(0x2F8F8F), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_Function_Options, 140, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_clear_flag(ui_Function_Options, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_bg_color(ui_Function_Options, lv_color_hex(0x0D0B1A), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Function_Options, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Container1 = lv_obj_create(ui_Function_Options);
-    lv_obj_remove_style_all(ui_Container1);
-    lv_obj_set_width(ui_Container1, 800);
-    lv_obj_set_height(ui_Container1, 480);
-    lv_obj_set_align(ui_Container1, LV_ALIGN_CENTER);
-    lv_obj_clear_flag(ui_Container1, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_radius(ui_Container1, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_Container1, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_Container1, 140, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_t* bg_top = lv_obj_create(ui_Function_Options);
+    lv_obj_remove_style_all(bg_top);
+    lv_obj_set_size(bg_top, 800, 240);
+    lv_obj_set_pos(bg_top, 0, 0);
+    lv_obj_clear_flag(bg_top, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_bg_color(bg_top, lv_color_hex(0x1A1035), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(bg_top, 160, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Button2 = lv_btn_create(ui_Function_Options);
-    lv_obj_set_width(ui_Button2, 100);
-    lv_obj_set_height(ui_Button2, 100);
-    lv_obj_set_x(ui_Button2, -240);
-    lv_obj_set_y(ui_Button2, -120);
-    lv_obj_set_align(ui_Button2, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Button2, LV_OBJ_FLAG_SCROLL_ON_FOCUS);     /// Flags
-    lv_obj_clear_flag(ui_Button2, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_t* bg_bot = lv_obj_create(ui_Function_Options);
+    lv_obj_remove_style_all(bg_bot);
+    lv_obj_set_size(bg_bot, 800, 240);
+    lv_obj_set_pos(bg_bot, 0, 240);
+    lv_obj_clear_flag(bg_bot, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_bg_color(bg_bot, lv_color_hex(0x16103A), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(bg_bot, 180, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Label2 = lv_label_create(ui_Button2);
-    lv_obj_set_width(ui_Label2, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_Label2, LV_SIZE_CONTENT);    /// 1
-    lv_obj_set_x(ui_Label2, -2);
-    lv_obj_set_y(ui_Label2, 1);
-    lv_obj_set_align(ui_Label2, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label2, "音乐\n播放");
-    lv_obj_set_style_text_font(ui_Label2, &ui_font_simfang, 0);
+    // ===== 顶部栏 =====
+    ui_FO_logo = lv_img_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_logo, 36);
+    lv_obj_set_height(ui_FO_logo, 36);
+    lv_obj_set_x(ui_FO_logo, -375);
+    lv_obj_set_y(ui_FO_logo, -218);
+    lv_obj_set_align(ui_FO_logo, LV_ALIGN_CENTER);
+    lv_obj_set_style_radius(ui_FO_logo, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_FO_logo, lv_color_hex(0x2A2860), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_FO_logo, 230, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(ui_FO_logo, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(ui_FO_logo, lv_color_hex(0x4488EE), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_FO_logo, 120, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_img_set_src(ui_FO_logo, &ui_img_robot_png);
 
-    ui_Button3 = lv_btn_create(ui_Function_Options);
-    lv_obj_set_width(ui_Button3, 100);
-    lv_obj_set_height(ui_Button3, 100);
-    lv_obj_set_x(ui_Button3, 240);
-    lv_obj_set_y(ui_Button3, -120);
-    lv_obj_set_align(ui_Button3, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Button3, LV_OBJ_FLAG_SCROLL_ON_FOCUS);     /// Flags
-    lv_obj_clear_flag(ui_Button3, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    ui_FO_brand = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_brand, "小杰系统");
+    lv_obj_set_style_text_font(ui_FO_brand, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(ui_FO_brand, lv_color_hex(0xE8ECFF), 0);
+    lv_obj_set_x(ui_FO_brand, -325);
+    lv_obj_set_y(ui_FO_brand, -218);
+    lv_obj_set_align(ui_FO_brand, LV_ALIGN_CENTER);
 
-    ui_Label3 = lv_label_create(ui_Button3);
-    lv_obj_set_width(ui_Label3, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_Label3, LV_SIZE_CONTENT);    /// 1
-    lv_obj_set_x(ui_Label3, 4);
-    lv_obj_set_y(ui_Label3, -4);
-    lv_obj_set_align(ui_Label3, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label3, "人工智能");
-    lv_obj_set_style_text_font(ui_Label3, &ui_font_simfang, 0);
+    ui_FO_ver = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_ver, "V1.0");
+    lv_obj_set_style_text_font(ui_FO_ver, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(ui_FO_ver, lv_color_hex(0x5566AA), 0);
+    lv_obj_set_x(ui_FO_ver, -320);
+    lv_obj_set_y(ui_FO_ver, -202);
+    lv_obj_set_align(ui_FO_ver, LV_ALIGN_CENTER);
 
-    ui_Button4 = lv_btn_create(ui_Function_Options);
-    lv_obj_set_width(ui_Button4, 100);
-    lv_obj_set_height(ui_Button4, 100);
-    lv_obj_set_x(ui_Button4, -240);
-    lv_obj_set_y(ui_Button4, 120);
-    lv_obj_set_align(ui_Button4, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Button4, LV_OBJ_FLAG_SCROLL_ON_FOCUS);     /// Flags
-    lv_obj_clear_flag(ui_Button4, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    ui_FO_title_center = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_title_center, "功能选择");
+    lv_obj_set_style_text_font(ui_FO_title_center, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(ui_FO_title_center, lv_color_hex(0x8899DD), 0);
+    lv_obj_set_x(ui_FO_title_center, 0);
+    lv_obj_set_y(ui_FO_title_center, -218);
+    lv_obj_set_align(ui_FO_title_center, LV_ALIGN_CENTER);
 
-    ui_Label4 = lv_label_create(ui_Button4);
-    lv_obj_set_width(ui_Label4, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_Label4, LV_SIZE_CONTENT);    /// 1
-    lv_obj_set_x(ui_Label4, 0);
-    lv_obj_set_y(ui_Label4, 2);
-    lv_obj_set_align(ui_Label4, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label4, "天气\n状况");
-    lv_obj_set_style_text_font(ui_Label4, &ui_font_simfang, 0);
+    ui_FO_user_name = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_user_name, "admin");
+    lv_obj_set_style_text_font(ui_FO_user_name, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(ui_FO_user_name, lv_color_hex(0x8899DD), 0);
+    lv_obj_set_x(ui_FO_user_name, 330);
+    lv_obj_set_y(ui_FO_user_name, -223);
+    lv_obj_set_align(ui_FO_user_name, LV_ALIGN_CENTER);
+    lv_obj_add_flag(ui_FO_user_name, LV_OBJ_FLAG_HIDDEN);
 
-    ui_Button5 = lv_btn_create(ui_Function_Options);
-    lv_obj_set_width(ui_Button5, 100);
-    lv_obj_set_height(ui_Button5, 100);
-    lv_obj_set_x(ui_Button5, 240);
-    lv_obj_set_y(ui_Button5, 120);
-    lv_obj_set_align(ui_Button5, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Button5, LV_OBJ_FLAG_SCROLL_ON_FOCUS);     /// Flags
-    lv_obj_clear_flag(ui_Button5, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    ui_FO_user_status = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_user_status, "已登录");
+    lv_obj_set_style_text_font(ui_FO_user_status, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(ui_FO_user_status, lv_color_hex(0x556699), 0);
+    lv_obj_set_x(ui_FO_user_status, 330);
+    lv_obj_set_y(ui_FO_user_status, -202);
+    lv_obj_set_align(ui_FO_user_status, LV_ALIGN_CENTER);
+    lv_obj_add_flag(ui_FO_user_status, LV_OBJ_FLAG_HIDDEN);
 
-    ui_Label5 = lv_label_create(ui_Button5);
-    lv_obj_set_width(ui_Label5, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_Label5, LV_SIZE_CONTENT);    /// 1
-    lv_obj_set_x(ui_Label5, 1);
-    lv_obj_set_y(ui_Label5, 0);
-    lv_obj_set_align(ui_Label5, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label5, "返回");
-    lv_obj_set_style_text_font(ui_Label5, &ui_font_simfang, 0);
+    ui_FO_avatar = lv_label_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_avatar, 60);
+    lv_obj_set_height(ui_FO_avatar, 36);
+    lv_obj_set_x(ui_FO_avatar, 365);
+    lv_obj_set_y(ui_FO_avatar, -218);
+    lv_obj_set_align(ui_FO_avatar, LV_ALIGN_CENTER);
+    lv_obj_add_flag(ui_FO_avatar, LV_OBJ_FLAG_HIDDEN);
 
-    // 绑定事件
-    lv_obj_add_event_cb(ui_Button2, ui_event_Button2, LV_EVENT_ALL, NULL);
-    lv_obj_add_event_cb(ui_Button3, ui_event_Button3, LV_EVENT_ALL, NULL);
-    lv_obj_add_event_cb(ui_Button4, ui_event_Button4, LV_EVENT_ALL, NULL);
-    lv_obj_add_event_cb(ui_Button5, ui_event_Button5, LV_EVENT_ALL, NULL);
+    // ===== 欢迎区域 =====
+    // 欢迎区域: "欢迎回来" + [flower] + "admin"
+    lv_obj_t* lbl_welcome_left = lv_label_create(ui_Function_Options);
+    lv_label_set_text(lbl_welcome_left, "欢迎回来,");
+    lv_obj_set_style_text_font(lbl_welcome_left, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(lbl_welcome_left, lv_color_hex(0xE8ECFF), 0);
+    lv_obj_set_x(lbl_welcome_left, -58);
+    lv_obj_set_y(lbl_welcome_left, -145);
+    lv_obj_set_align(lbl_welcome_left, LV_ALIGN_CENTER);
+
+    lv_obj_t* welcome_flower = lv_img_create(ui_Function_Options);
+    lv_img_set_src(welcome_flower, &flower);
+    lv_obj_set_x(welcome_flower, 6);
+    lv_obj_set_y(welcome_flower, -145);
+    lv_obj_set_align(welcome_flower, LV_ALIGN_CENTER);
+
+    lv_obj_t* lbl_welcome_right = lv_label_create(ui_Function_Options);
+    lv_label_set_text(lbl_welcome_right, "admin");
+    lv_obj_set_style_text_font(lbl_welcome_right, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(lbl_welcome_right, lv_color_hex(0xE8ECFF), 0);
+    lv_obj_set_x(lbl_welcome_right, 40);
+    lv_obj_set_y(lbl_welcome_right, -145);
+    lv_obj_set_align(lbl_welcome_right, LV_ALIGN_CENTER);
+
+    ui_FO_welcome_sub = lv_label_create(ui_Function_Options);
+    lv_label_set_text(ui_FO_welcome_sub, "请选择您要使用的功能");
+    lv_obj_set_style_text_font(ui_FO_welcome_sub, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(ui_FO_welcome_sub, lv_color_hex(0x6677AA), 0);
+    lv_obj_set_x(ui_FO_welcome_sub, 0);
+    lv_obj_set_y(ui_FO_welcome_sub, -115);
+    lv_obj_set_align(ui_FO_welcome_sub, LV_ALIGN_CENTER);
+
+    // ===== 三张功能卡片 =====
+    create_func_card(ui_Function_Options,
+        "MUSIC", lv_color_hex(0x5566FF),
+        "\xE2\x99\xAA", lv_color_hex(0x2A2A5A),
+        "音乐播放", "默认音乐播放",
+        -255,
+        &ui_FO_card_music, &ui_FO_tag_music, &ui_FO_icon_music,
+        &ui_FO_title_music, &ui_FO_sub_music, &ui_FO_arrow_music);
+
+    ui_Button2 = ui_FO_card_music;
+    lv_obj_add_flag(ui_Button2, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(ui_Button2, ui_event_Button2, LV_EVENT_CLICKED, NULL);
+
+    // 音乐卡片图标替换为music图片
+    lv_obj_add_flag(ui_FO_icon_music, LV_OBJ_FLAG_HIDDEN);
+    ui_FO_icon_music = lv_img_create(ui_FO_card_music);
+    lv_obj_set_width(ui_FO_icon_music, 56);
+    lv_obj_set_height(ui_FO_icon_music, 56);
+    lv_obj_set_x(ui_FO_icon_music, 0);
+    lv_obj_set_y(ui_FO_icon_music, -50);
+    lv_obj_set_align(ui_FO_icon_music, LV_ALIGN_CENTER);
+    lv_obj_set_style_radius(ui_FO_icon_music, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_FO_icon_music, lv_color_hex(0x2A2A5A), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_FO_icon_music, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(ui_FO_icon_music, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(ui_FO_icon_music, 40, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(ui_FO_icon_music, lv_color_hex(0x5566FF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_img_set_src(ui_FO_icon_music, &music);
+
+    create_func_card(ui_Function_Options,
+        "WEATHER", lv_color_hex(0x00DDCC),
+        "\xE2\x98\x80", lv_color_hex(0x1A3B3B),
+        "天气功能", "城市天气",
+        0,
+        &ui_FO_card_weather, &ui_FO_tag_weather, &ui_FO_icon_weather,
+        &ui_FO_title_weather, &ui_FO_sub_weather, &ui_FO_arrow_weather);
+
+    ui_Button4 = ui_FO_card_weather;
+    lv_obj_add_flag(ui_Button4, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(ui_Button4, ui_event_Button4, LV_EVENT_CLICKED, NULL);
+
+    // 天气卡片图标替换为weather图片
+    lv_obj_add_flag(ui_FO_icon_weather, LV_OBJ_FLAG_HIDDEN);
+    ui_FO_icon_weather = lv_img_create(ui_FO_card_weather);
+    lv_obj_set_width(ui_FO_icon_weather, 56);
+    lv_obj_set_height(ui_FO_icon_weather, 56);
+    lv_obj_set_x(ui_FO_icon_weather, 0);
+    lv_obj_set_y(ui_FO_icon_weather, -50);
+    lv_obj_set_align(ui_FO_icon_weather, LV_ALIGN_CENTER);
+    lv_obj_set_style_radius(ui_FO_icon_weather, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_FO_icon_weather, lv_color_hex(0x1A3B3B), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_FO_icon_weather, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(ui_FO_icon_weather, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(ui_FO_icon_weather, 40, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(ui_FO_icon_weather, lv_color_hex(0x00DDCC), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_img_set_src(ui_FO_icon_weather, &weather);
+
+    create_func_card(ui_Function_Options,
+        "AI", lv_color_hex(0xCC66EE),
+        "\xEF\xB8\x8F", lv_color_hex(0x3B1B4B),
+        "小杰AI", "人工智能助手",
+        255,
+        &ui_FO_card_ai, &ui_FO_tag_ai, &ui_FO_icon_ai,
+        &ui_FO_title_ai, &ui_FO_sub_ai, &ui_FO_arrow_ai);
+
+    ui_Button3 = ui_FO_card_ai;
+    lv_obj_add_flag(ui_Button3, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(ui_Button3, ui_event_Button3, LV_EVENT_CLICKED, NULL);
+
+    // AI卡片图标替换为机器人图片
+    lv_obj_add_flag(ui_FO_icon_ai, LV_OBJ_FLAG_HIDDEN);
+    ui_FO_icon_ai = lv_img_create(ui_FO_card_ai);
+    lv_obj_set_width(ui_FO_icon_ai, 56);
+    lv_obj_set_height(ui_FO_icon_ai, 56);
+    lv_obj_set_x(ui_FO_icon_ai, 0);
+    lv_obj_set_y(ui_FO_icon_ai, -50);
+    lv_obj_set_align(ui_FO_icon_ai, LV_ALIGN_CENTER);
+    lv_obj_set_style_radius(ui_FO_icon_ai, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_FO_icon_ai, lv_color_hex(0x3B1B4B), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_FO_icon_ai, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(ui_FO_icon_ai, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(ui_FO_icon_ai, 40, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(ui_FO_icon_ai, lv_color_hex(0xCC66EE), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_img_set_src(ui_FO_icon_ai, &ui_img_robot_png);
+
+    // ===== 底部状态栏 =====
+    // [图标]系统正常
+    ui_FO_status_sys = lv_img_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_status_sys, 20);
+    lv_obj_set_height(ui_FO_status_sys, 20);
+    lv_obj_set_x(ui_FO_status_sys, -355);
+    lv_obj_set_y(ui_FO_status_sys, 215);
+    lv_obj_set_align(ui_FO_status_sys, LV_ALIGN_CENTER);
+    lv_img_set_src(ui_FO_status_sys, &ui_img_system);
+
+    lv_obj_t* lbl_sys = lv_label_create(ui_Function_Options);
+    lv_label_set_text(lbl_sys, "系统正常");
+    lv_obj_set_style_text_font(lbl_sys, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(lbl_sys, lv_color_hex(0x33DDAA), 0);
+    lv_obj_set_x(lbl_sys, -305);
+    lv_obj_set_y(lbl_sys, 215);
+    lv_obj_set_align(lbl_sys, LV_ALIGN_CENTER);
+
+    // [图标]网络已连接
+    ui_FO_status_net = lv_img_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_status_net, 20);
+    lv_obj_set_height(ui_FO_status_net, 20);
+    lv_obj_set_x(ui_FO_status_net, -179);
+    lv_obj_set_y(ui_FO_status_net, 215);
+    lv_obj_set_align(ui_FO_status_net, LV_ALIGN_CENTER);
+    lv_img_set_src(ui_FO_status_net, &internet);
+
+    lv_obj_t* lbl_net = lv_label_create(ui_Function_Options);
+    lv_label_set_text(lbl_net, "网络已连接");
+    lv_obj_set_style_text_font(lbl_net, &ui_font_simfang, 0);
+    lv_obj_set_style_text_color(lbl_net, lv_color_hex(0x3399EE), 0);
+    lv_obj_set_x(lbl_net, -120);
+    lv_obj_set_y(lbl_net, 215);
+    lv_obj_set_align(lbl_net, LV_ALIGN_CENTER);
+
+    // [图标]v1.0
+    ui_FO_status_ver = lv_img_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_status_ver, 20);
+    lv_obj_set_height(ui_FO_status_ver, 20);
+    lv_obj_set_x(ui_FO_status_ver, 46);
+    lv_obj_set_y(ui_FO_status_ver, 215);
+    lv_obj_set_align(ui_FO_status_ver, LV_ALIGN_CENTER);
+    lv_img_set_src(ui_FO_status_ver, &qier);
+
+    lv_obj_t* lbl_ver = lv_label_create(ui_Function_Options);
+    lv_label_set_text(lbl_ver, "v1.0");
+    lv_obj_set_style_text_font(lbl_ver, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(lbl_ver, lv_color_hex(0xCC66EE), 0);
+    lv_obj_set_x(lbl_ver, 80);
+    lv_obj_set_y(lbl_ver, 215);
+    lv_obj_set_align(lbl_ver, LV_ALIGN_CENTER);
+
+    // 退出登录按钮（enter图片）
+    ui_FO_btn_logout = lv_btn_create(ui_Function_Options);
+    lv_obj_set_width(ui_FO_btn_logout, 80);
+    lv_obj_set_height(ui_FO_btn_logout, 36);
+    lv_obj_set_x(ui_FO_btn_logout, 320);
+    lv_obj_set_y(ui_FO_btn_logout, 215);
+    lv_obj_set_align(ui_FO_btn_logout, LV_ALIGN_CENTER);
+    lv_obj_clear_flag(ui_FO_btn_logout, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(ui_FO_btn_logout, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_FO_btn_logout, lv_color_hex(0x2A1520), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_FO_btn_logout, 180, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(ui_FO_btn_logout, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(ui_FO_btn_logout, lv_color_hex(0xCC5566), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_FO_btn_logout, 120, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(ui_FO_btn_logout, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(ui_FO_btn_logout, 30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(ui_FO_btn_logout, lv_color_hex(0xAA3333), LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    ui_FO_lbl_logout = lv_img_create(ui_FO_btn_logout);
+    lv_img_set_src(ui_FO_lbl_logout, &ui_img_send_png);
+    lv_obj_set_align(ui_FO_lbl_logout, LV_ALIGN_CENTER);
+
+    ui_Button5 = ui_FO_btn_logout;
+    ui_Label5 = ui_FO_lbl_logout;
+    lv_obj_add_event_cb(ui_Button5, ui_event_Button5, LV_EVENT_CLICKED, NULL);
 
 }
 
@@ -120,16 +417,27 @@ void ui_Function_Options_screen_destroy(void)
 {
     if(ui_Function_Options) lv_obj_del(ui_Function_Options);
 
-    // NULL screen variables
     ui_Function_Options = NULL;
     ui_Container1 = NULL;
-    ui_Button2 = NULL;
-    ui_Label2 = NULL;
-    ui_Button3 = NULL;
-    ui_Label3 = NULL;
-    ui_Button4 = NULL;
-    ui_Label4 = NULL;
-    ui_Button5 = NULL;
-    ui_Label5 = NULL;
+    ui_Button2 = NULL; ui_Label2 = NULL;
+    ui_Button3 = NULL; ui_Label3 = NULL;
+    ui_Button4 = NULL; ui_Label4 = NULL;
+    ui_Button5 = NULL; ui_Label5 = NULL;
+    ui_FO_logo = NULL; ui_FO_brand = NULL; ui_FO_ver = NULL;
+    ui_FO_title_center = NULL; ui_FO_user_name = NULL;
+    ui_FO_user_status = NULL; ui_FO_avatar = NULL;
+    ui_FO_welcome = NULL; ui_FO_welcome_sub = NULL;
+    ui_FO_card_music = NULL; ui_FO_tag_music = NULL;
+    ui_FO_icon_music = NULL; ui_FO_title_music = NULL;
+    ui_FO_sub_music = NULL; ui_FO_arrow_music = NULL;
+    ui_FO_card_weather = NULL; ui_FO_tag_weather = NULL;
+    ui_FO_icon_weather = NULL; ui_FO_title_weather = NULL;
+    ui_FO_sub_weather = NULL; ui_FO_arrow_weather = NULL;
+    ui_FO_card_ai = NULL; ui_FO_tag_ai = NULL;
+    ui_FO_icon_ai = NULL; ui_FO_title_ai = NULL;
+    ui_FO_sub_ai = NULL; ui_FO_arrow_ai = NULL;
+    ui_FO_status_sys = NULL; ui_FO_status_net = NULL;
+    ui_FO_status_ver = NULL; ui_FO_btn_logout = NULL;
+    ui_FO_lbl_logout = NULL;
 
 }

@@ -52,6 +52,9 @@ int music_player_get_total_time(void);
 // 获取当前歌曲名称
 const char* music_player_get_current_song(void);
 
+// 获取当前播放索引
+int music_player_get_current_index(void);
+
 // 获取歌曲数量
 int music_player_get_song_count(void);
 
