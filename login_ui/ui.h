@@ -45,6 +45,8 @@ LV_IMG_DECLARE(ui_img_pause_png);
 LV_IMG_DECLARE(ui_img_next_png);
 LV_IMG_DECLARE(ui_img_prev_png);
 LV_IMG_DECLARE(ui_img_play_png);
+LV_IMG_DECLARE(LoveMeorHim);
+LV_IMG_DECLARE(AfterTheRain);
 LV_IMG_DECLARE(ui_img_csgo_png);
 LV_IMG_DECLARE(qier);
 LV_IMG_DECLARE(internet);

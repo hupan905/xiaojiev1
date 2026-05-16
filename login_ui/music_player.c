@@ -53,7 +53,7 @@ static struct {
     int mp3_decode_buf_read_pos;
 } g;
 
-static const char* song_list[] = { "\xb0\xae\xce\xd2\xbb\xb9\xca\xca\xc7\xcb\xfb", "\xcf\xc2\xcd\xea\xd5\xe2\xb3\xa1\xd3\xea" };
+static const char* song_list[] = { "Love Me or Him", "After The Rain" };
 static const char* song_filenames[] = { "M500000hCulp3ii9ln.mp3", "M500002FsceO4WxKyF.mp3" };
 static const int song_count = 2;
 

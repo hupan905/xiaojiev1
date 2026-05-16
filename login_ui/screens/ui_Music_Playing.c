@@ -12,6 +12,7 @@ lv_obj_t * ui_Label_artist = NULL;
 lv_obj_t * ui_Slider_progress = NULL;
 lv_obj_t * ui_Label_time_current = NULL;
 lv_obj_t * ui_Label_time_total = NULL;
+lv_obj_t * ui_MP_album_cover = NULL;
 lv_obj_t * ui_Button_play = NULL;
 lv_obj_t * ui_Label_play = NULL;
 lv_obj_t * ui_Button_prev = NULL;
@@ -57,6 +58,13 @@ static void update_music_ui(void) {
     }
     if(song_name && ui_MP_song_title_big) {
         lv_label_set_text(ui_MP_song_title_big, song_name);
+    }
+
+    // 更新专辑封面
+    int idx = music_player_get_current_index();
+    if(ui_MP_album_cover) {
+        if(idx == 0) lv_img_set_src(ui_MP_album_cover, &LoveMeorHim);
+        else if(idx == 1) lv_img_set_src(ui_MP_album_cover, &AfterTheRain);
     }
 
     int current_time = music_player_get_current_time();
@@ -178,8 +186,10 @@ void ui_Music_Playing_screen_init(void)
 {
     ui_Music_Playing = lv_obj_create(NULL);
     lv_obj_clear_flag(ui_Music_Playing, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_style_bg_color(ui_Music_Playing, lv_color_hex(0x0D0B1A), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Music_Playing, lv_color_hex(0x1A1035), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Music_Playing, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_grad_dir(ui_Music_Playing, LV_GRAD_DIR_VER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_grad_color(ui_Music_Playing, lv_color_hex(0x0D1B2E), LV_PART_MAIN | LV_STATE_DEFAULT);
 
     // ===== 左侧区域 (450宽) =====
     lv_obj_t* left_panel = lv_obj_create(ui_Music_Playing);
@@ -257,6 +267,11 @@ void ui_Music_Playing_screen_init(void)
     ui_Label_song_name = ui_MP_song_title_big;
     ui_Label_artist = NULL;
 
+    // 专辑封面图 (居中于进度条上方)
+    ui_MP_album_cover = lv_img_create(left_panel);
+    lv_obj_set_pos(ui_MP_album_cover, 84, 55);
+    lv_img_set_src(ui_MP_album_cover, &LoveMeorHim);
+
     // 进度条
     ui_Slider_progress = lv_slider_create(left_panel);
     lv_obj_set_width(ui_Slider_progress, 380);
@@ -279,7 +294,7 @@ void ui_Music_Playing_screen_init(void)
 
     ui_Label_time_total = lv_label_create(left_panel);
     lv_label_set_text(ui_Label_time_total, "0:00");
-    lv_obj_set_pos(ui_Label_time_total, 400, 353);
+    lv_obj_set_pos(ui_Label_time_total, 400, 385);
     lv_obj_set_style_text_font(ui_Label_time_total, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(ui_Label_time_total, lv_color_hex(0x6677AA), 0);
 
@@ -291,7 +306,7 @@ void ui_Music_Playing_screen_init(void)
     for(int i=0;i<3;i++){
         *(ctrl_btns[i]) = lv_btn_create(left_panel);
         lv_obj_set_size(*(ctrl_btns[i]), ctrl_sizes[i], ctrl_sizes[i]);
-        lv_obj_set_pos(*(ctrl_btns[i]), ctrl_x[i], 385);
+        lv_obj_set_pos(*(ctrl_btns[i]), ctrl_x[i], 365);
         lv_obj_clear_flag(*(ctrl_btns[i]), LV_OBJ_FLAG_SCROLLABLE);
 
         lv_obj_set_style_bg_opa(*(ctrl_btns[i]), LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -326,7 +341,7 @@ void ui_Music_Playing_screen_init(void)
     ui_Slider_volume = lv_slider_create(left_panel);
     lv_obj_set_width(ui_Slider_volume, 260);
     lv_obj_set_height(ui_Slider_volume, 6);
-    lv_obj_set_pos(ui_Slider_volume, 60, 461);
+    lv_obj_set_pos(ui_Slider_volume, 60, 450);
     lv_obj_set_style_radius(ui_Slider_volume, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_Slider_volume, lv_color_hex(0x222244), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Slider_volume, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -337,7 +352,7 @@ void ui_Music_Playing_screen_init(void)
 
     ui_MP_vol_pct = lv_label_create(left_panel);
     lv_label_set_text(ui_MP_vol_pct, "70%");
-    lv_obj_set_pos(ui_MP_vol_pct, 335, 455);
+    lv_obj_set_pos(ui_MP_vol_pct, 335, 450);
     lv_obj_set_style_text_font(ui_MP_vol_pct, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(ui_MP_vol_pct, lv_color_hex(0x6677AA), 0);
     ui_Label_volume = ui_MP_vol_pct;
@@ -411,31 +426,17 @@ void ui_Music_Playing_screen_init(void)
             lv_obj_set_style_border_width(ui_MP_plist_items[i], 0, LV_PART_MAIN | LV_STATE_DEFAULT);
         }
 
-        // 序号徽章
-        ui_MP_plist_num[i] = lv_label_create(ui_MP_plist_items[i]);
-        char num_buf[4];
-        sprintf(num_buf, "%d", i+1);
-        lv_label_set_text(ui_MP_plist_num[i], num_buf);
-        lv_obj_set_pos(ui_MP_plist_num[i], 12, 8);
-        lv_obj_set_size(ui_MP_plist_num[i], 26, 26);
-        lv_obj_set_align(ui_MP_plist_num[i], LV_ALIGN_CENTER);
-        lv_obj_set_style_radius(ui_MP_plist_num[i], 8, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_bg_color(ui_MP_plist_num[i], lv_color_hex(0x223355), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_bg_opa(ui_MP_plist_num[i], 200, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_font(ui_MP_plist_num[i], &lv_font_montserrat_14, 0);
-        lv_obj_set_style_text_color(ui_MP_plist_num[i], lv_color_hex(0x8899CC), 0);
-
         // 歌曲名
         ui_MP_plist_song[i] = lv_label_create(ui_MP_plist_items[i]);
         lv_label_set_text(ui_MP_plist_song[i], song_name ? song_name : "");
-        lv_obj_set_pos(ui_MP_plist_song[i], 48, 8);
+        lv_obj_set_pos(ui_MP_plist_song[i], 12, 8);
         lv_obj_set_style_text_font(ui_MP_plist_song[i], &ui_font_simfang, 0);
         lv_obj_set_style_text_color(ui_MP_plist_song[i], lv_color_hex(0xE8ECFF), 0);
 
         // 艺术家
         ui_MP_plist_artist[i] = lv_label_create(ui_MP_plist_items[i]);
         lv_label_set_text(ui_MP_plist_artist[i], "\xb8\xe8\xca\xd6");
-        lv_obj_set_pos(ui_MP_plist_artist[i], 48, 30);
+        lv_obj_set_pos(ui_MP_plist_artist[i], 12, 30);
         lv_obj_set_style_text_font(ui_MP_plist_artist[i], &ui_font_simfang, 0);
         lv_obj_set_style_text_color(ui_MP_plist_artist[i], lv_color_hex(0x556688), 0);
 
@@ -468,6 +469,7 @@ void ui_Music_Playing_screen_destroy(void)
     ui_Label_song_name = NULL; ui_Label_artist = NULL;
     ui_Slider_progress = NULL;
     ui_Label_time_current = NULL; ui_Label_time_total = NULL;
+    ui_MP_album_cover = NULL;
     ui_Button_play = NULL; ui_Label_play = NULL;
     ui_Button_prev = NULL; ui_Label_prev = NULL;
     ui_Button_next = NULL; ui_Label_next = NULL;
