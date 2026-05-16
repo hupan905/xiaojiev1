@@ -190,7 +190,7 @@ void ui_Music_Playing_screen_init(void)
 
     // 顶栏：返回 + 图标 + 标题
     ui_Button_music_back = lv_btn_create(left_panel);
-    lv_obj_set_size(ui_Button_music_back, 40, 40);
+    lv_obj_set_size(ui_Button_music_back, 72, 34);
     lv_obj_set_pos(ui_Button_music_back, 15, 12);
     lv_obj_clear_flag(ui_Button_music_back, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_radius(ui_Button_music_back, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -201,21 +201,17 @@ void ui_Music_Playing_screen_init(void)
     lv_obj_set_style_border_opa(ui_Button_music_back, 100, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Label_music_back = lv_label_create(ui_Button_music_back);
-    lv_label_set_text(ui_Label_music_back, "\xE2\x86\x90");
-    lv_obj_set_align(ui_Label_music_back, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_Label_music_back, "Back");
+    lv_obj_set_width(ui_Label_music_back, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_Label_music_back, LV_SIZE_CONTENT);
+    lv_obj_align(ui_Label_music_back, LV_ALIGN_CENTER, 0, 0);
     lv_obj_set_style_text_font(ui_Label_music_back, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(ui_Label_music_back, lv_color_hex(0x8899DD), 0);
+    lv_obj_set_style_text_color(ui_Label_music_back, lv_color_hex(0xFFFFFF), 0);
     lv_obj_add_event_cb(ui_Button_music_back, ui_event_Music_back, LV_EVENT_CLICKED, NULL);
-
-    lv_obj_t* top_icon = lv_label_create(left_panel);
-    lv_label_set_text(top_icon, "M");
-    lv_obj_set_pos(top_icon, 65, 18);
-    lv_obj_set_style_text_font(top_icon, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(top_icon, lv_color_hex(0x8899DD), 0);
 
     ui_Label_music_title = lv_label_create(left_panel);
     lv_label_set_text(ui_Label_music_title, "音乐播放器");
-    lv_obj_set_pos(ui_Label_music_title, 95, 13);
+    lv_obj_set_pos(ui_Label_music_title, 95, 18);
     lv_obj_set_style_text_font(ui_Label_music_title, &ui_font_simfang, 0);
     lv_obj_set_style_text_color(ui_Label_music_title, lv_color_hex(0xE8ECFF), 0);
 
@@ -239,40 +235,33 @@ void ui_Music_Playing_screen_init(void)
 
     ui_MP_album_icon = lv_label_create(ui_MP_album_art);
     lv_label_set_text(ui_MP_album_icon, "M");
-    lv_obj_set_align(ui_MP_album_icon, LV_ALIGN_CENTER);
-    lv_obj_set_style_text_font(ui_MP_album_icon, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(ui_MP_album_icon, lv_color_hex(0xFFFFFF), 0);
+    //lv_obj_set_align(ui_MP_album_icon, LV_ALIGN_CENTER);
+    //lv_obj_set_style_text_font(ui_MP_album_icon, &lv_font_montserrat_14, 0);
+    //lv_obj_set_style_text_color(ui_MP_album_icon, lv_color_hex(0xFFFFFF), 0);
 
     // 歌曲名大标题
-    ui_MP_song_title_big = lv_label_create(left_panel);
-    lv_label_set_text(ui_MP_song_title_big, "--");
-    lv_obj_set_pos(ui_MP_song_title_big, 225, 285);
-    lv_obj_set_style_text_font(ui_MP_song_title_big, &ui_font_simfang, 0);
-    lv_obj_set_style_text_color(ui_MP_song_title_big, lv_color_hex(0xE8ECFF), 0);
+    // ui_MP_song_title_big = lv_label_create(left_panel);
+    // lv_label_set_text(ui_MP_song_title_big, "--");
+    // lv_obj_set_pos(ui_MP_song_title_big, 225, 285);
+    // lv_obj_set_style_text_font(ui_MP_song_title_big, &ui_font_simfang, 0);
+    // lv_obj_set_style_text_color(ui_MP_song_title_big, lv_color_hex(0xE8ECFF), 0);
 
     // 艺术家名（蓝色）
-    ui_MP_artist_blue = lv_label_create(left_panel);
-    lv_label_set_text(ui_MP_artist_blue, "--");
-    lv_obj_set_pos(ui_MP_artist_blue, 230, 310);
-    lv_obj_set_style_text_font(ui_MP_artist_blue, &ui_font_simfang, 0);
-    lv_obj_set_style_text_color(ui_MP_artist_blue, lv_color_hex(0x4488EE), 0);
-
-    // 专辑名
-    ui_MP_album_name = lv_label_create(left_panel);
-    lv_label_set_text(ui_MP_album_name, "--");
-    lv_obj_set_pos(ui_MP_album_name, 230, 330);
-    lv_obj_set_style_text_font(ui_MP_album_name, &ui_font_simfang, 0);
-    lv_obj_set_style_text_color(ui_MP_album_name, lv_color_hex(0x6677AA), 0);
+    // ui_MP_album_name = lv_label_create(left_panel);
+    // lv_label_set_text(ui_MP_album_name, "--");
+    // lv_obj_set_pos(ui_MP_album_name, 230, 330);
+    // lv_obj_set_style_text_font(ui_MP_album_name, &ui_font_simfang, 0);
+    // lv_obj_set_style_text_color(ui_MP_album_name, lv_color_hex(0x6677AA), 0);
 
     // 兼容旧变量
     ui_Label_song_name = ui_MP_song_title_big;
-    ui_Label_artist = ui_MP_artist_blue;
+    ui_Label_artist = NULL;
 
     // 进度条
     ui_Slider_progress = lv_slider_create(left_panel);
     lv_obj_set_width(ui_Slider_progress, 380);
     lv_obj_set_height(ui_Slider_progress, 6);
-    lv_obj_set_pos(ui_Slider_progress, 35, 365);
+    lv_obj_set_pos(ui_Slider_progress, 35, 345);
     lv_obj_set_style_radius(ui_Slider_progress, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_Slider_progress, lv_color_hex(0x222244), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Slider_progress, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -284,54 +273,43 @@ void ui_Music_Playing_screen_init(void)
     // 时间标签
     ui_Label_time_current = lv_label_create(left_panel);
     lv_label_set_text(ui_Label_time_current, "0:00");
-    lv_obj_set_pos(ui_Label_time_current, 25, 373);
+    lv_obj_set_pos(ui_Label_time_current, 25, 353);
     lv_obj_set_style_text_font(ui_Label_time_current, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(ui_Label_time_current, lv_color_hex(0x6677AA), 0);
 
     ui_Label_time_total = lv_label_create(left_panel);
     lv_label_set_text(ui_Label_time_total, "0:00");
-    lv_obj_set_pos(ui_Label_time_total, 400, 373);
+    lv_obj_set_pos(ui_Label_time_total, 400, 353);
     lv_obj_set_style_text_font(ui_Label_time_total, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(ui_Label_time_total, lv_color_hex(0x6677AA), 0);
 
-    // 控制按钮行: prev | play | next
-    static const int ctrl_x[] = {130, 195, 260};
-    static const int ctrl_sizes[] = {44, 56, 44};
+    // 控制按钮行: prev | play | next (浮空效果，只显示图片)
+    static const int ctrl_x[] = {120, 197, 274};
+    static const int ctrl_sizes[] = {64, 64, 64};
     lv_obj_t** ctrl_btns[3] = {&ui_Button_prev, &ui_Button_play, &ui_Button_next};
 
     for(int i=0;i<3;i++){
         *(ctrl_btns[i]) = lv_btn_create(left_panel);
         lv_obj_set_size(*(ctrl_btns[i]), ctrl_sizes[i], ctrl_sizes[i]);
-        lv_obj_set_pos(*(ctrl_btns[i]), ctrl_x[i], 405);
+        lv_obj_set_pos(*(ctrl_btns[i]), ctrl_x[i], 385);
         lv_obj_clear_flag(*(ctrl_btns[i]), LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_set_style_radius(*(ctrl_btns[i]), LV_RADIUS_CIRCLE, LV_PART_MAIN | LV_STATE_DEFAULT);
-        if(i == 1) {
-            lv_obj_set_style_bg_color(*(ctrl_btns[i]), lv_color_hex(0x3366EE), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_opa(*(ctrl_btns[i]), 220, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_shadow_width(*(ctrl_btns[i]), 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_shadow_opa(*(ctrl_btns[i]), 50, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_shadow_color(*(ctrl_btns[i]), lv_color_hex(0x3366EE), LV_PART_MAIN | LV_STATE_DEFAULT);
-        } else {
-            lv_obj_set_style_bg_color(*(ctrl_btns[i]), lv_color_hex(0x18163A), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_opa(*(ctrl_btns[i]), 150, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_width(*(ctrl_btns[i]), 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_color(*(ctrl_btns[i]), lv_color_hex(0x3344AA), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_opa(*(ctrl_btns[i]), 100, LV_PART_MAIN | LV_STATE_DEFAULT);
-        }
+
+        lv_obj_set_style_bg_opa(*(ctrl_btns[i]), LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(*(ctrl_btns[i]), LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_PRESSED);
+        lv_obj_set_style_border_width(*(ctrl_btns[i]), 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_shadow_width(*(ctrl_btns[i]), 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_outline_width(*(ctrl_btns[i]), 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(*(ctrl_btns[i]), 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_all(*(ctrl_btns[i]), 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+
         lv_obj_t* img = lv_img_create(*(ctrl_btns[i]));
-        lv_obj_align(img, LV_ALIGN_CENTER, 0, 0);
         if(i == 0) lv_img_set_src(img, &ui_img_prev_png);
-        else if(i == 1) lv_img_set_src(img, &ui_img_pause_png);
+        else if(i == 1) { lv_img_set_src(img, &ui_img_pause_png); ui_MP_play_icon = img; }
         else lv_img_set_src(img, &ui_img_next_png);
-        int img_size = (i == 1) ? 32 : 24;
-        lv_obj_set_size(img, img_size, img_size);
+        lv_obj_align(img, LV_ALIGN_CENTER, 0, 0);
     }
     ui_Label_prev = lv_label_create(ui_Button_prev); lv_label_set_text(ui_Label_prev, "");
     ui_Label_play = lv_label_create(ui_Button_play); lv_label_set_text(ui_Label_play, "");
-    ui_MP_play_icon = lv_img_create(ui_Button_play);
-    lv_img_set_src(ui_MP_play_icon, &ui_img_pause_png);
-    lv_obj_set_size(ui_MP_play_icon, 32, 32);
-    lv_obj_align(ui_MP_play_icon, LV_ALIGN_CENTER, 0, 0);
     ui_Label_next = lv_label_create(ui_Button_next); lv_label_set_text(ui_Label_next, "");
 
     lv_obj_add_event_cb(ui_Button_play, ui_event_play, LV_EVENT_CLICKED, NULL);

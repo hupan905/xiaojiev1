@@ -329,7 +329,7 @@ static const char* get_ext(const char* path){
 }
 
 int music_player_init(void){
-    memset(&g,0,sizeof(g));g.volume=50;g.dsp_fd=-1;
+    memset(&g,0,sizeof(g));g.volume=10;g.dsp_fd=-1;
     pthread_mutex_init(&g.audio_mutex,NULL);
     for(int i=0;i<song_count&&i<256;i++)g.song_durations[i]=180;
     strncpy(g.base_path,".",sizeof(g.base_path)-1);

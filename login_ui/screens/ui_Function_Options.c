@@ -264,8 +264,8 @@ void ui_Function_Options_screen_init(void)
     // 音乐卡片图标替换为music图片
     lv_obj_add_flag(ui_FO_icon_music, LV_OBJ_FLAG_HIDDEN);
     ui_FO_icon_music = lv_img_create(ui_FO_card_music);
-    lv_obj_set_width(ui_FO_icon_music, 56);
-    lv_obj_set_height(ui_FO_icon_music, 56);
+    lv_obj_set_width(ui_FO_icon_music, 64);
+    lv_obj_set_height(ui_FO_icon_music, 64);
     lv_obj_set_x(ui_FO_icon_music, 0);
     lv_obj_set_y(ui_FO_icon_music, -50);
     lv_obj_set_align(ui_FO_icon_music, LV_ALIGN_CENTER);
@@ -292,8 +292,8 @@ void ui_Function_Options_screen_init(void)
     // 天气卡片图标替换为weather图片
     lv_obj_add_flag(ui_FO_icon_weather, LV_OBJ_FLAG_HIDDEN);
     ui_FO_icon_weather = lv_img_create(ui_FO_card_weather);
-    lv_obj_set_width(ui_FO_icon_weather, 56);
-    lv_obj_set_height(ui_FO_icon_weather, 56);
+    lv_obj_set_width(ui_FO_icon_weather, 64);
+    lv_obj_set_height(ui_FO_icon_weather, 64);
     lv_obj_set_x(ui_FO_icon_weather, 0);
     lv_obj_set_y(ui_FO_icon_weather, -50);
     lv_obj_set_align(ui_FO_icon_weather, LV_ALIGN_CENTER);
@@ -320,8 +320,8 @@ void ui_Function_Options_screen_init(void)
     // AI卡片图标替换为机器人图片
     lv_obj_add_flag(ui_FO_icon_ai, LV_OBJ_FLAG_HIDDEN);
     ui_FO_icon_ai = lv_img_create(ui_FO_card_ai);
-    lv_obj_set_width(ui_FO_icon_ai, 56);
-    lv_obj_set_height(ui_FO_icon_ai, 56);
+    lv_obj_set_width(ui_FO_icon_ai, 64);
+    lv_obj_set_height(ui_FO_icon_ai, 64);
     lv_obj_set_x(ui_FO_icon_ai, 0);
     lv_obj_set_y(ui_FO_icon_ai, -50);
     lv_obj_set_align(ui_FO_icon_ai, LV_ALIGN_CENTER);
@@ -336,8 +336,8 @@ void ui_Function_Options_screen_init(void)
     // ===== 底部状态栏 =====
     // [图标]系统正常
     ui_FO_status_sys = lv_img_create(ui_Function_Options);
-    lv_obj_set_width(ui_FO_status_sys, 20);
-    lv_obj_set_height(ui_FO_status_sys, 20);
+    lv_obj_set_width(ui_FO_status_sys, 16);
+    lv_obj_set_height(ui_FO_status_sys, 16);
     lv_obj_set_x(ui_FO_status_sys, -355);
     lv_obj_set_y(ui_FO_status_sys, 215);
     lv_obj_set_align(ui_FO_status_sys, LV_ALIGN_CENTER);
@@ -353,8 +353,8 @@ void ui_Function_Options_screen_init(void)
 
     // [图标]网络已连接
     ui_FO_status_net = lv_img_create(ui_Function_Options);
-    lv_obj_set_width(ui_FO_status_net, 20);
-    lv_obj_set_height(ui_FO_status_net, 20);
+    lv_obj_set_width(ui_FO_status_net, 16);
+    lv_obj_set_height(ui_FO_status_net, 16);
     lv_obj_set_x(ui_FO_status_net, -179);
     lv_obj_set_y(ui_FO_status_net, 215);
     lv_obj_set_align(ui_FO_status_net, LV_ALIGN_CENTER);
@@ -370,8 +370,8 @@ void ui_Function_Options_screen_init(void)
 
     // [图标]v1.0
     ui_FO_status_ver = lv_img_create(ui_Function_Options);
-    lv_obj_set_width(ui_FO_status_ver, 20);
-    lv_obj_set_height(ui_FO_status_ver, 20);
+    lv_obj_set_width(ui_FO_status_ver, 16);
+    lv_obj_set_height(ui_FO_status_ver, 16);
     lv_obj_set_x(ui_FO_status_ver, 46);
     lv_obj_set_y(ui_FO_status_ver, 215);
     lv_obj_set_align(ui_FO_status_ver, LV_ALIGN_CENTER);
